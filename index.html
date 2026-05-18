@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine Heavy Animation Page</title>
+  <style>
+    body {
+      font-family: 'Comic Sans MS', cursive;
+      text-align: center;
+      margin-top: 80px;
+      overflow: hidden;
+      background: linear-gradient(270deg, #e6f0ff, #ffe6f0, #e6f0ff);
+      background-size: 600% 600%;
+      animation: gradientBG 15s ease infinite;
+    }
+    @keyframes gradientBG {
+      0% {background-position:0% 50%}
+      50% {background-position:100% 50%}
+      100% {background-position:0% 50%}
+    }
+    h1 {
+      color: #ff3366;
+      font-size: 40px;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); color: red; }
+      100% { transform: scale(1); }
+    }
+    .btn {
+      padding: 20px 40px;
+      margin: 20px;
+      font-size: 20px;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    #yes {
+      background-color: #ff3366;
+      color: white;
+      animation: bounce 1s infinite alternate;
+    }
+    #no {
+      background-color: #6666ff;
+      color: white;
+    }
+    @keyframes bounce {
+      from { transform: translateY(0); }
+      to { transform: translateY(-10px); }
+    }
+    .hidden { display: none; }
+    .message {
+      font-size: 24px;
+      color: darkblue;
+      margin-top: 20px;
+      animation: fade 1s ease-in-out;
+    }
+    @keyframes fade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .celebration {
+      font-size: 50px;
+      color: blue;
+      margin-top: 40px;
+      animation: glow 1s ease-in-out infinite alternate;
+    }
+    @keyframes glow {
+      from { text-shadow: 0 0 10px blue; }
+      to { text-shadow: 0 0 20px pink; }
+    }
+    .flowers {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .flower {
+      position: absolute;
+      top: -50px;
+      font-size: 30px;
+      animation: fall 5s linear infinite;
+    }
+    @keyframes fall {
+      to { transform: translateY(100vh) rotate(360deg); }
+    }
+    .cat {
+      font-size: 80px;
+      margin-top: 20px;
+      animation: wiggle 1s infinite alternate;
+    }
+    @keyframes wiggle {
+      from { transform: rotate(-10deg); }
+      to { transform: rotate(10deg); }
+    }
+    .ring {
+      font-size: 70px;
+      animation: spin 2s linear infinite;
+      display: inline-block;
+      margin-top: 20px;
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    /* Blue flower corners */
+    .corner {
+      position: fixed;
+      font-size: 40px;
+      z-index: 999;
+      animation: rotateFlower 6s linear infinite;
+    }
+    @keyframes rotateFlower {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .top-left { top: 10px; left: 10px; }
+    .top-right { top: 10px; right: 10px; }
+    .bottom-left { bottom: 10px; left: 10px; }
+    .bottom-right { bottom: 10px; right: 10px; }
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      bottom: -50px;
+      font-size: 25px;
+      color: red;
+      animation: rise 8s linear infinite;
+    }
+    @keyframes rise {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-100vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Do you love me?</h1>
+  <button id="yes" class="btn">🌸 Yes 🌸</button>
+  <button id="no" class="btn">🌸 No 🌸</button>
+  <div id="message" class="message"></div>
+
+  <!-- Blue flower corners -->
+  <div class="corner top-left">💙🌸</div>
+  <div class="corner top-right">🌸💙</div>
+  <div class="corner bottom-left">💙🌸</div>
+  <div class="corner bottom-right">🌸💙</div>
+
+  <div id="celebration" class="hidden">
+    <div class="celebration">💍 I ♥ You 💍</div>
+    <div class="ring">💍</div>
+    <div class="cat">🐱</div>
+    <div class="flowers" id="flowers"></div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById('yes');
+    const noBtn = document.getElementById('no');
+    const celebration = document.getElementById('celebration');
+    const flowersContainer = document.getElementById('flowers');
+    const messageBox = document.getElementById('message');
+
+    let noClicks = 0;
+    const messages = [
+      "Please don’t say no… 💔",
+      "Are you sure? 😢",
+      "My heart is breaking… 💙",
+      "Think again… 🌹",
+      "Last chance… 💞",
+      "Without you I’m lost… 💔",
+      "You mean everything… 💖",
+      "Don’t leave me… 😭"
+    ];
+
+    noBtn.addEventListener('click', () => {
+      if (noClicks < messages.length) {
+        messageBox.textContent = messages[noClicks];
+        noClicks++;
+        let currentSize = parseInt(window.getComputedStyle(noBtn).fontSize);
+        if (currentSize > 10) {
+          noBtn.style.fontSize = (currentSize - 5) + 'px';
+        }
+      } else {
+        noBtn.classList.add('hidden');
+        yesBtn.style.fontSize = '40px';
+        messageBox.textContent = "";
+      }
+    });
+
+    yesBtn.addEventListener('click', () => {
+      celebration.classList.remove('hidden');
+      // flower rain
+      for (let i = 0; i < 30; i++) {
+        let flower = document.createElement('div');
+        flower.classList.add('flower');
+        flower.textContent = '🌸';
+        flower.style.left = Math.random() * window.innerWidth + 'px';
+        flower.style.animationDuration = (3 + Math.random() * 2) + 's';
+        flowersContainer.appendChild(flower);
+      }
+    });
+
+    // floating hearts background
+    setInterval(() => {
+      let heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.textContent = '❤️';
+      heart.style.left = Math.random() * window.innerWidth + 'px';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 8000);
+    }, 1000);
+  </script>
+</body>
+</html>
